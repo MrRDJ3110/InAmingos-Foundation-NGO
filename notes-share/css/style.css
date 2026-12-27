@@ -1,0 +1,159 @@
+/* =============================================================
+   Notes Share — CSS (Clean, Student-Friendly)
+   ============================================================= */
+
+:root {
+  --primary: #4f46e5;      /* indigo */
+  --primary-hover: #4338ca;
+  --bg: #f8fafc;
+  --panel: #ffffff;
+  --ink: #1e293b;
+  --muted: #64748b;
+  --line: #e2e8f0;
+  --err: #ef4444;
+  --ok: #22c55e;
+  --shadow: 0 1px 3px rgba(0,0,0,0.1);
+  --radius: 8px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Segoe UI', system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  line-height: 1.5;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.container {
+  width: min(1000px, 94%);
+  margin-inline: auto;
+}
+
+/* --- Navbar --- */
+.navbar {
+  background: var(--panel);
+  border-bottom: 1px solid var(--line);
+  padding: 0.8rem 0;
+  box-shadow: var(--shadow);
+}
+.nav-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.brand {
+  font-weight: 800;
+  font-size: 1.25rem;
+  color: var(--primary);
+  text-decoration: none;
+}
+.nav-item {
+  text-decoration: none;
+  color: var(--ink);
+  font-weight: 500;
+  margin-left: 1rem;
+  font-size: 0.95rem;
+}
+.nav-item:hover { color: var(--primary); }
+.user-tag {
+  font-size: 0.85rem;
+  color: var(--muted);
+  margin-right: 0.5rem;
+  padding-right: 1rem;
+  border-right: 1px solid var(--line);
+}
+
+/* --- Content --- */
+.page-content {
+  flex: 1;
+  padding: 2.5rem 0;
+}
+
+.card {
+  background: var(--panel);
+  border-radius: var(--radius);
+  padding: 1.75rem;
+  box-shadow: var(--shadow);
+  border: 1px solid var(--line);
+}
+
+.auth-card {
+  max-width: 400px;
+  margin: 0 auto;
+}
+
+h1 { margin-bottom: 1.5rem; font-size: 1.6rem; color: var(--primary); }
+h2 { margin-bottom: 1rem; font-size: 1.2rem; }
+
+/* --- Forms --- */
+.form-group { margin-bottom: 1rem; }
+.form-group label { display: block; font-weight: 600; margin-bottom: 0.35rem; font-size: 0.9rem; }
+input, select, textarea {
+  width: 100%;
+  padding: 0.6rem 0.75rem;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  font: inherit;
+}
+input:focus { outline: 2px solid var(--primary); outline-offset: -1px; }
+
+.btn {
+  display: inline-block;
+  padding: 0.6rem 1.2rem;
+  border-radius: 6px;
+  text-decoration: none;
+  font-weight: 600;
+  border: none;
+  cursor: pointer;
+  font-size: 0.95rem;
+  transition: all 0.2s;
+}
+.btn-primary { background: var(--primary); color: #fff; }
+.btn-primary:hover { background: var(--primary-hover); }
+.btn-sm { padding: 0.35rem 0.8rem; font-size: 0.85rem; }
+.btn-logout { color: var(--err); }
+.btn-danger { color: var(--err); border: 1px solid var(--err); background: transparent; }
+.btn-danger:hover { background: var(--err); color: #fff; }
+
+/* --- Messages --- */
+.flash {
+  padding: 0.8rem 1rem;
+  border-radius: 6px;
+  margin-bottom: 1.5rem;
+  font-weight: 500;
+  font-size: 0.9rem;
+}
+.flash.ok { background: #dcfce7; color: #166534; border: 1px solid #bbf7d0; }
+.flash.err { background: #fee2e2; color: #991b1b; border: 1px solid #fecaca; }
+
+/* --- Tables --- */
+.table-wrap { overflow-x: auto; margin-top: 1.5rem; }
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #fff;
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+th { text-align: left; background: #f1f5f9; color: var(--muted); font-weight: 600; font-size: 0.85rem; padding: 0.75rem 1rem; border-bottom: 2px solid var(--line); }
+td { padding: 0.85rem 1rem; border-bottom: 1px solid var(--line); vertical-align: middle; }
+tr:last-child td { border-bottom: none; }
+
+.action-links a { margin-right: 0.75rem; font-size: 0.85rem; text-decoration: none; color: var(--primary); font-weight: 600; }
+.action-links a:hover { text-decoration: underline; }
+
+.empty-msg { text-align: center; color: var(--muted); padding: 3rem 0; font-style: italic; }
+
+/* --- Footer --- */
+.footer {
+  text-align: center;
+  padding: 1.5rem 0;
+  color: var(--muted);
+  font-size: 0.85rem;
+  border-top: 1px solid var(--line);
+  background: #fff;
+}

@@ -1,0 +1,6 @@
+# Ignore uploaded note files (keep the folder itself via .gitkeep)
+uploads/*
+!uploads/.gitkeep
+
+# PHP session/cache leftovers
+*.log
