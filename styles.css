@@ -1,0 +1,644 @@
+/* =========================================================
+   InAmigos Foundation — main stylesheet
+   Clean, mobile-friendly design. No frameworks.
+   ========================================================= */
+
+/* ---------- 1. Base & reset ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* Design tokens (change these to re-theme the whole site) */
+:root {
+  --primary: #1b5e20;      /* deep green  */
+  --primary-dark: #123a15; /* footer      */
+  --accent: #f9a825;      /* warm amber  */
+  --ink: #263238;         /* main text   */
+  --muted: #5f6b72;       /* secondary text */
+  --bg-soft: #f4f8f5;     /* light section bg */
+  --card: #ffffff;
+  --line: #dbe5dd;        /* borders     */
+  --error: #c62828;
+  --radius: 10px;
+  --shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
+  color: var(--ink);
+  background: #fff;
+  line-height: 1.6;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+/* Layout wrapper: caps width on large screens, keeps margins on phones */
+.container {
+  width: min(1100px, 92%);
+  margin-inline: auto;
+}
+
+/* Keyboard focus ring for accessibility */
+a:focus-visible,
+.btn:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* ---------- 2. Header & navigation ---------- */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: #fff;
+  border-bottom: 1px solid var(--line);
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 64px;
+}
+
+/* Brand / logo */
+.brand {
+  font-weight: 700;
+  font-size: 1.15rem;
+  color: var(--primary);
+  text-decoration: none;
+  line-height: 1.2;
+}
+
+/* Tagline under the brand name */
+.brand span {
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 500;
+  color: var(--muted);
+  letter-spacing: 0.04em;
+}
+
+/* Nav links */
+.site-nav ul {
+  list-style: none;
+  display: flex;
+  gap: 1.5rem;
+}
+
+.site-nav a {
+  text-decoration: none;
+  color: var(--ink);
+  font-weight: 500;
+  padding: 0.5rem 0;
+  border-bottom: 2px solid transparent;
+}
+
+.site-nav a:hover,
+.site-nav a.active {
+  color: var(--primary);
+  border-bottom-color: var(--accent);
+}
+
+/* Hamburger button — hidden on desktop, shown on mobile */
+.nav-toggle {
+  display: none;
+  background: none;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  font-size: 1.25rem;
+  line-height: 1;
+  padding: 0.35rem 0.6rem;
+  cursor: pointer;
+  color: var(--primary);
+}
+
+/* ---------- 3. Hero banner & inner-page banner ---------- */
+.hero,
+.page-hero {
+  color: #fff;
+  text-align: center;
+  /* Placeholder background: a green gradient pattern.
+     When you have a real photo, replace it with, e.g.:
+     background: linear-gradient(rgba(18, 58, 21, 0.85), rgba(18, 58, 21, 0.85)),
+                 url("../images/hero.jpg") center / cover; */
+  background:
+    linear-gradient(rgba(18, 58, 21, 0.92), rgba(18, 58, 21, 0.92)),
+    repeating-linear-gradient(45deg, #2e7d32, #2e7d32 14px, #245726 14px, #245726 28px);
+}
+
+.hero {
+  padding: 4.5rem 0;
+}
+
+.hero h1 {
+  font-size: clamp(2rem, 5vw, 3.2rem);
+  margin-bottom: 0.75rem;
+}
+
+.hero p {
+  max-width: 620px;
+  margin-inline: auto;
+  opacity: 0.95;
+}
+
+.hero-actions {
+  margin-top: 2rem;
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.page-hero {
+  padding: 3rem 0;
+}
+
+.page-hero h1 {
+  font-size: clamp(1.8rem, 4vw, 2.6rem);
+}
+
+.page-hero p {
+  opacity: 0.9;
+  max-width: 600px;
+  margin: 0.5rem auto 0;
+}
+
+/* ---------- 4. Buttons ---------- */
+.btn {
+  display: inline-block;
+  padding: 0.7rem 1.6rem;
+  border-radius: 999px;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.95rem;
+  border: 2px solid transparent;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s, border-color 0.2s;
+}
+
+.btn-primary {
+  background: var(--primary);
+  color: #fff;
+}
+.btn-primary:hover {
+  background: var(--primary-dark);
+}
+
+.btn-accent {
+  background: var(--accent);
+  color: #4e3200;
+}
+.btn-accent:hover {
+  background: #e09112;
+}
+
+/* Outline button (used over dark backgrounds) */
+.btn-outline {
+  border-color: #fff;
+  color: #fff;
+  background: transparent;
+}
+.btn-outline:hover {
+  background: rgba(255, 255, 255, 0.15);
+}
+
+/* ---------- 5. Sections & cards ---------- */
+.section {
+  padding: 3.5rem 0;
+}
+
+.section-soft {
+  background: var(--bg-soft);
+}
+
+/* Centered section title with an amber underline */
+.section-title {
+  text-align: center;
+  font-size: 1.9rem;
+  color: var(--primary);
+  margin-bottom: 2rem;
+}
+
+.section-title::after {
+  content: "";
+  display: block;
+  width: 60px;
+  height: 4px;
+  background: var(--accent);
+  margin: 0.6rem auto 0;
+  border-radius: 2px;
+}
+
+/* Left-aligned variant (used on the Contact page) */
+.section-title.left {
+  text-align: left;
+}
+.section-title.left::after {
+  margin: 0.6rem 0 0;
+}
+
+/* Two-column intro layout (text + image placeholder) */
+.intro-grid {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 2.5rem;
+  align-items: center;
+}
+
+.intro-text p + p {
+  margin-top: 1rem;
+}
+
+/* Card grid: causes on the Home page */
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1.5rem;
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 1.5rem;
+  box-shadow: var(--shadow);
+  text-align: center;
+}
+
+.card-icon {
+  width: 56px;
+  height: 56px;
+  margin: 0 auto 1rem;
+  border-radius: 50%;
+  background: var(--bg-soft);
+  border: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.6rem;
+}
+
+.card h3 {
+  color: var(--primary);
+  margin-bottom: 0.5rem;
+}
+
+.card p {
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.card-link {
+  display: inline-block;
+  margin-top: 0.9rem;
+  color: var(--primary);
+  font-weight: 600;
+  font-size: 0.9rem;
+  text-decoration: none;
+}
+
+.card-link:hover {
+  text-decoration: underline;
+}
+
+/* Mission & vision columns on the About page */
+.two-col {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+}
+
+.placeholder-note {
+  color: var(--muted);
+  font-style: italic;
+}
+
+/* Generic image placeholder box — swap with a real <img> later */
+.img-placeholder {
+  min-height: 220px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 1rem;
+  color: var(--muted);
+  font-size: 0.9rem;
+  border: 1px dashed #b9c9bd;
+  border-radius: var(--radius);
+  background:
+    repeating-linear-gradient(45deg, #eef4ef, #eef4ef 12px, #e3ece4 12px, #e3ece4 24px);
+}
+
+/* Call-to-action band on the Home page */
+.cta {
+  background: var(--primary);
+  color: #fff;
+  text-align: center;
+}
+
+.cta h2 {
+  font-size: 1.6rem;
+  margin-bottom: 0.5rem;
+}
+
+.cta p {
+  opacity: 0.9;
+  max-width: 560px;
+  margin: 0 auto 1.5rem;
+}
+
+/* ---------- 6. Services page ---------- */
+.service-list {
+  display: grid;
+  gap: 1.25rem;
+  max-width: 760px;
+  margin-inline: auto;
+}
+
+.service-item {
+  display: grid;
+  grid-template-columns: 48px 1fr;
+  gap: 1rem;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 1.4rem 1.5rem;
+  box-shadow: var(--shadow);
+}
+
+/* Numbered circle badge */
+.service-number {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--primary);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 1.1rem;
+}
+
+.service-item h3 {
+  color: var(--primary);
+  margin-bottom: 0.35rem;
+}
+
+.service-item p {
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+/* CTA strip below the services */
+.cta-block {
+  text-align: center;
+  margin-top: 2.5rem;
+}
+
+.cta-block p {
+  margin-bottom: 1rem;
+  color: var(--muted);
+}
+
+/* ---------- 7. Contact page ---------- */
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 2.5rem;
+}
+
+/* Contact detail cards */
+.info-card {
+  display: grid;
+  grid-template-columns: 44px 1fr;
+  gap: 1rem;
+  align-items: start;
+  background: var(--bg-soft);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 1.25rem 1.5rem;
+  margin-bottom: 1rem;
+}
+
+.info-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: #fff;
+  border: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.1rem;
+}
+
+.info-card h3 {
+  font-size: 0.95rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--primary);
+  margin-bottom: 0.25rem;
+}
+
+.info-card a {
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.info-card a:hover {
+  color: var(--primary);
+  text-decoration: underline;
+}
+
+/* Form fields */
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.25rem;
+}
+
+.form-group {
+  margin-bottom: 1.1rem;
+}
+
+.form-group label {
+  display: block;
+  font-weight: 600;
+  font-size: 0.9rem;
+  margin-bottom: 0.35rem;
+}
+
+.form-group input,
+.form-group textarea {
+  width: 100%;
+  padding: 0.7rem 0.9rem;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  font: inherit;
+  background: #fff;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(27, 94, 32, 0.15);
+  outline: none;
+}
+
+.form-group textarea {
+  min-height: 130px;
+  resize: vertical;
+}
+
+/* Validation messages */
+.error-msg {
+  display: block;
+  min-height: 1em;
+  margin-top: 0.25rem;
+  color: var(--error);
+  font-size: 0.8rem;
+}
+
+/* Red border when a field fails validation (JS toggles the class) */
+.form-group.invalid input,
+.form-group.invalid textarea {
+  border-color: var(--error);
+}
+
+/* Success message box (hidden by default, shown by JS) */
+.form-success {
+  margin-top: 1rem;
+  padding: 0.9rem 1rem;
+  border-radius: 8px;
+  background: #e8f5e9;
+  border: 1px solid #a5d6a7;
+  color: var(--primary);
+  font-weight: 500;
+}
+
+/* ---------- 8. Footer ---------- */
+.site-footer {
+  background: var(--primary-dark);
+  color: #cfd8cf;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr 1.2fr;
+  gap: 2rem;
+  padding: 3rem 0 2rem;
+}
+
+.footer-brand {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #fff;
+  margin-bottom: 0.5rem;
+}
+
+.site-footer h4 {
+  color: #fff;
+  margin-bottom: 0.75rem;
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.site-footer ul {
+  list-style: none;
+  display: grid;
+  gap: 0.45rem;
+}
+
+.site-footer a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.site-footer a:hover {
+  color: var(--accent);
+  text-decoration: underline;
+}
+
+.footer-bottom {
+  border-top: 1px solid rgba(255, 255, 255, 0.15);
+  text-align: center;
+  padding: 1rem 0;
+  font-size: 0.85rem;
+}
+
+/* ---------- 9. Responsive (mobile tweaks) ---------- */
+@media (max-width: 768px) {
+  /* Show the hamburger, turn the nav into a dropdown panel */
+  .nav-toggle {
+    display: inline-block;
+  }
+
+  .site-nav {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: #fff;
+    border-bottom: 1px solid var(--line);
+    box-shadow: var(--shadow);
+  }
+
+  /* JS toggles this class when the hamburger is pressed */
+  .site-nav.open {
+    display: block;
+  }
+
+  .site-nav ul {
+    flex-direction: column;
+    gap: 0;
+    padding: 0.5rem 0;
+  }
+
+  .site-nav a {
+    display: block;
+    padding: 0.7rem 1.4rem;
+    border-bottom: none;
+  }
+
+  .site-nav a.active {
+    background: var(--bg-soft);
+  }
+
+  /* Stack two-column layouts into one */
+  .intro-grid,
+  .two-col,
+  .contact-grid,
+  .form-row {
+    grid-template-columns: 1fr;
+  }
+
+  .footer-grid {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+
+  .service-item {
+    grid-template-columns: 44px 1fr;
+  }
+
+  .service-number {
+    width: 44px;
+    height: 44px;
+    font-size: 1rem;
+  }
+}
